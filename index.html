@@ -7,134 +7,158 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
-/* BODY */
-body {
-  height: 100vh;
-  overflow: hidden;
-  font-family: 'Bebas Neue', sans-serif;
-  transition: background 2s ease;
-  cursor: default;
+body{
+  height:100vh;
+  overflow:hidden;
+  font-family:'Bebas Neue',sans-serif;
+  transition:background 2s ease;
+  cursor:default;
 }
 
-/* GLASS BUTTON */
-.glass {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  backdrop-filter: blur(25px);
-  background: rgba(255,255,255,0.15);
-  padding: 10px 15px;
-  border-radius: 20px;
-  z-index: 10;
+.glass{
+  position:fixed;
+  top:20px;
+  right:20px;
+  backdrop-filter:blur(25px);
+  background:rgba(255,255,255,0.15);
+  padding:10px 15px;
+  border-radius:20px;
+  z-index:10;
 }
 
-.icon {
-  font-size: 20px;
-  color: white;
-  cursor: pointer;
+.icon{
+  font-size:20px;
+  color:white;
+  cursor:pointer;
 }
 
-/* COUNTDOWN */
-#countdown {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 60px;
+#countdown{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:60px;
 }
 
-/* BLOCK */
-.block {
-  text-align: center;
+.block{
+  text-align:center;
 }
 
-/* NUMBER */
-.number {
-  position: relative;
-  font-size: 14vw;
-  height: 1em;
-  width: 2ch;
+.number{
+  position:relative;
+  font-size:14vw;
+  height:1em;
+  width:2ch;
 }
 
-/* DIGIT */
-.digit {
-  position: absolute;
-  width: 100%;
-  top: 0;
-  left: 0;
-  text-align: center;
-  transition: opacity 0.4s ease, transform 0.4s ease;
+.digit{
+  position:absolute;
+  width:100%;
+  top:0;
+  left:0;
+  text-align:center;
+  transition:opacity .4s ease, transform .4s ease;
 }
 
-.in {
-  opacity: 1;
-  transform: scale(1);
+.in{
+  opacity:1;
+  transform:scale(1);
 }
 
-.out {
-  opacity: 0;
-  transform: scale(0.85);
+.out{
+  opacity:0;
+  transform:scale(.85);
 }
 
-/* LABEL */
-.label {
-  font-size: 1.5vw;
-  opacity: 0.7;
-  letter-spacing: 2px;
+.label{
+  font-size:1.5vw;
+  opacity:.7;
+  letter-spacing:2px;
 }
 
-/* BACKGROUND ELEMENTS */
-.sun, .moon {
-  position: absolute;
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
+#targetDate{
+  position:absolute;
+  bottom:8%;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:2vw;
+  letter-spacing:4px;
+  opacity:.75;
+  text-align:center;
+  font-family:'Bebas Neue',sans-serif;
+  z-index:5;
 }
 
-.sun {
+.sun,.moon{
+  position:absolute;
+  width:140px;
+  height:140px;
+  border-radius:50%;
+}
+
+.sun{
   background:#FFD93D;
   box-shadow:0 0 120px #FFD93D;
 }
 
-.moon {
+.moon{
   background:#fff;
   box-shadow:0 0 60px #fff;
 }
 
-/* STARS */
-.stars {
+.stars{
   position:absolute;
   width:200%;
   height:200%;
   background:url('https://www.transparenttextures.com/patterns/stardust.png');
-  animation: starsMove 60s linear infinite;
+  animation:starsMove 60s linear infinite;
   opacity:0;
 }
-@keyframes starsMove {
-  from {transform: translate(0,0);}
-  to {transform: translate(-200px,-200px);}
+
+@keyframes starsMove{
+  from{transform:translate(0,0);}
+  to{transform:translate(-200px,-200px);}
 }
 
-/* CLOUDS */
-.clouds {
+.clouds{
   position:absolute;
   width:200%;
   height:100%;
   background:url('https://www.transparenttextures.com/patterns/cloudy.png');
-  animation: cloudMove 80s linear infinite;
+  animation:cloudMove 80s linear infinite;
   opacity:0;
 }
-@keyframes cloudMove {
-  from {transform: translateX(0);}
-  to {transform: translateX(-300px);}
+
+@keyframes cloudMove{
+  from{transform:translateX(0);}
+  to{transform:translateX(-300px);}
+}
+
+@media(max-width:900px){
+
+  #countdown{
+    gap:20px;
+  }
+
+  .number{
+    font-size:18vw;
+  }
+
+  .label{
+    font-size:3vw;
+  }
+
+  #targetDate{
+    font-size:4vw;
+  }
 }
 </style>
 </head>
@@ -169,17 +193,24 @@ body {
 
 </div>
 
+<div id="targetDate">
+  06 JULY 2026 • 01:30 PM
+</div>
+
 <div class="sun" id="sun"></div>
 <div class="moon" id="moon"></div>
 <div class="stars" id="stars"></div>
 <div class="clouds" id="clouds"></div>
 
 <script>
-const target = new Date("2026-06-25T00:00:00").getTime();
 
-/* SET NUMBER فقط إذا تغيّر */
-function setNumber(el, value){
-  if (el.dataset.value == value) return;
+/* تاريخ العد التنازلي */
+const target = new Date("2026-07-06T13:30:00").getTime();
+
+/* تغيير الرقم فقط إذا تغير */
+function setNumber(el,value){
+
+  if(el.dataset.value == value) return;
 
   el.dataset.value = value;
 
@@ -187,86 +218,114 @@ function setNumber(el, value){
 
   const newDigit = document.createElement('div');
   newDigit.className = 'digit in';
-  newDigit.textContent = value;
+  newDigit.textContent = String(value).padStart(2,'0');
 
   if(old){
     old.classList.remove('in');
     old.classList.add('out');
-    setTimeout(()=> old.remove(), 400);
+    setTimeout(()=>old.remove(),400);
   }
 
   el.appendChild(newDigit);
 }
 
-/* UPDATE */
+/* تحديث العداد */
 function update(){
+
   const now = Date.now();
   const diff = target - now;
+
+  if(diff <= 0){
+    setNumber(days,0);
+    setNumber(hours,0);
+    setNumber(minutes,0);
+    setNumber(seconds,0);
+    return;
+  }
 
   const d = Math.floor(diff / 86400000);
   const h = Math.floor(diff / 3600000) % 24;
   const m = Math.floor(diff / 60000) % 60;
   const s = Math.floor(diff / 1000) % 60;
 
-  setNumber(days, d);
-  setNumber(hours, h);
-  setNumber(minutes, m);
-  setNumber(seconds, s);
+  setNumber(days,d);
+  setNumber(hours,h);
+  setNumber(minutes,m);
+  setNumber(seconds,s);
 }
 
-setInterval(update, 1000);
+setInterval(update,1000);
 update();
 
-/* THEME */
+/* ثيم الليل والنهار */
 function updateTheme(){
+
   const now = new Date();
   const hour = now.getHours() + now.getMinutes()/60;
+
   const angle = (hour/24) * Math.PI * 2;
 
   const x = Math.cos(angle) * 300;
   const y = Math.sin(angle) * 200;
 
-  sun.style.transform = `translate(${x}px, ${y}px)`;
-  moon.style.transform = `translate(${-x}px, ${-y}px)`;
+  sun.style.transform = `translate(${x}px,${y}px)`;
+  moon.style.transform = `translate(${-x}px,${-y}px)`;
+
+  const targetDate = document.getElementById("targetDate");
 
   if(hour >= 6 && hour < 18){
-    document.body.style.background = "linear-gradient(#6EC6FF, #EAF6FF)";
+
+    document.body.style.background =
+      "linear-gradient(#6EC6FF,#EAF6FF)";
+
     countdown.style.color = "#1A2A3A";
+    targetDate.style.color = "#1A2A3A";
+
     stars.style.opacity = 0;
-    clouds.style.opacity = 0.4;
-  } else {
-    document.body.style.background = "linear-gradient(#0B1D3A, #02060F)";
+    clouds.style.opacity = .4;
+
+  }else{
+
+    document.body.style.background =
+      "linear-gradient(#0B1D3A,#02060F)";
+
     countdown.style.color = "#EAF6FF";
-    stars.style.opacity = 0.6;
+    targetDate.style.color = "#EAF6FF";
+
+    stars.style.opacity = .6;
     clouds.style.opacity = 0;
   }
 }
 
-setInterval(updateTheme, 2000);
+setInterval(updateTheme,2000);
 updateTheme();
 
-/* FULLSCREEN */
+/* ملء الشاشة */
 function toggleFullscreen(){
+
   const el = document.documentElement;
 
-  if (!document.fullscreenElement &&
-      !document.webkitFullscreenElement &&
-      !document.msFullscreenElement) {
+  if(
+    !document.fullscreenElement &&
+    !document.webkitFullscreenElement &&
+    !document.msFullscreenElement
+  ){
 
-    if (el.requestFullscreen) {
+    if(el.requestFullscreen){
       el.requestFullscreen();
-    } else if (el.webkitRequestFullscreen) {
+    }else if(el.webkitRequestFullscreen){
       el.webkitRequestFullscreen();
-    } else if (el.msRequestFullscreen) {
+    }else if(el.msRequestFullscreen){
       el.msRequestFullscreen();
     }
 
-  } else {
-    if (document.exitFullscreen) {
+  }else{
+
+    if(document.exitFullscreen){
       document.exitFullscreen();
-    } else if (document.webkitExitFullscreen) {
+    }else if(document.webkitExitFullscreen){
       document.webkitExitFullscreen();
-    } else if (document.msExitFullscreen) {
+    }else if(document.msExitFullscreen){
       document.msExitFullscreen();
     }
   }
